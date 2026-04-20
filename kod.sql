@@ -1,0 +1,28 @@
+USE [AdventureWorks2022];
+GO
+DROP TABLE Sales.SalesOrderDetail;
+GO
+SELECT TOP 10 * FROM Sales.SalesOrderDetail;
+GO
+USE master;
+GO
+ALTER DATABASE [AdventureWorks2022] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+GO
+RESTORE DATABASE [AdventureWorks2022] 
+FROM DISK = 'D:\Yedekler\Otomatik_Yedek.bak' 
+WITH NORECOVERY, REPLACE;
+GO
+RESTORE LOG [AdventureWorks2022] 
+FROM DISK = 'D:\Yedekler\AdventureWorks_Log.trn' 
+WITH RECOVERY, STOPAT = '2026-04-20 14:40:15';
+GO
+USE master;
+GO
+RESTORE DATABASE [AdventureWorks2022] WITH RECOVERY;
+GO
+ALTER DATABASE [AdventureWorks2022] SET MULTI_USER;
+GO
+USE [AdventureWorks2022];
+GO
+SELECT TOP 10 * FROM Sales.SalesOrderDetail;
+GO
